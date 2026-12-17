@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>译小猫 Minto — AI 翻译桌宠</title>
+<meta name="description" content="译小猫 Minto：住在浏览器里的 AI 翻译桌宠。划词翻译、整页翻译、输入框中英互译，还能陪你聊天。">
+<link rel="icon" href="assets/icon-128.png">
+<style>
+  :root{
+    --paper:#FAF6EE;
+    --ink:#1E2B27;
+    --jade:#26403A;
+    --jade-soft:#3D5A52;
+    --mint:#BFE8D4;
+    --muted:#6B7A73;
+    --rule:#D8D2C4;
+    --red:#C81E2B;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+    font-size:16px;line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  .serif{font-family:"Songti SC","STSong","Noto Serif SC","SimSun",serif;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 40px;}
+
+  /* ---------- 顶栏 ---------- */
+  header{border-bottom:1px solid var(--rule);}
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:20px 0;}
+  .brand{display:flex;align-items:center;gap:12px;}
+  .brand img{width:34px;height:34px;display:block;}
+  .brand .name{font-size:19px;font-weight:600;letter-spacing:.06em;color:var(--jade);}
+  .brand .name small{font-weight:400;color:var(--muted);letter-spacing:.14em;margin-left:8px;font-size:13px;}
+  .topbar nav{display:flex;gap:34px;font-size:14px;}
+  .topbar nav a{color:var(--ink);text-decoration:none;letter-spacing:.08em;}
+  .topbar nav a:hover{color:var(--jade);text-decoration:underline;text-underline-offset:5px;}
+
+  /* ---------- 首屏 ---------- */
+  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:center;padding:88px 0 80px;}
+  .kicker{font-size:13px;letter-spacing:.32em;color:var(--jade-soft);margin-bottom:26px;}
+  .kicker::before{content:"";display:inline-block;width:34px;height:1px;background:var(--jade);vertical-align:middle;margin-right:14px;}
+  h1{font-size:58px;line-height:1.22;font-weight:600;color:var(--jade);letter-spacing:.01em;}
+  h1 .dot{color:var(--red);}
+  .lede{margin-top:28px;font-size:18px;line-height:1.85;color:#3A4741;max-width:520px;}
+  .hero-meta{margin-top:36px;padding-top:22px;border-top:1px solid var(--rule);display:flex;gap:44px;font-size:14px;color:var(--muted);}
+  .hero-meta b{display:block;font-size:15px;color:var(--ink);font-weight:600;letter-spacing:.04em;}
+  .cta-row{margin-top:42px;display:flex;align-items:center;gap:26px;flex-wrap:wrap;}
+  .btn{
+    display:inline-block;background:var(--jade);color:#FAF6EE;text-decoration:none;
+    font-size:16px;letter-spacing:.18em;padding:16px 44px;border:1px solid var(--jade);
+  }
+  .btn:hover{background:transparent;color:var(--jade);}
+  .cta-note{font-size:14px;color:var(--muted);}
+  .hero-figure{text-align:center;}
+  .hero-figure img{width:min(380px,100%);height:auto;display:block;margin:0 auto;}
+  .hero-figure figcaption{margin-top:18px;font-size:13px;letter-spacing:.22em;color:var(--muted);}
+
+  /* ---------- 章节 ---------- */
+  section{padding:76px 0;}
+  section + section{border-top:1px solid var(--rule);}
+  .sec-head{display:flex;align-items:baseline;gap:22px;margin-bottom:52px;}
+  .sec-no{font-size:14px;letter-spacing:.2em;color:var(--red);}
+  h2{font-size:34px;font-weight:600;color:var(--jade);letter-spacing:.03em;}
+  .sec-sub{margin-left:auto;font-size:14px;color:var(--muted);letter-spacing:.06em;text-align:right;}
+
+  /* 功能清单 */
+  .features{display:grid;grid-template-columns:1fr 1fr;column-gap:72px;}
+  .feature{display:grid;grid-template-columns:52px 1fr;gap:8px;padding:26px 0;border-top:1px solid var(--rule);}
+  .feature .no{font-size:14px;color:var(--jade-soft);letter-spacing:.1em;padding-top:4px;}
+  .feature h3{font-size:19px;font-weight:600;color:var(--ink);margin-bottom:6px;letter-spacing:.03em;}
+  .feature p{font-size:15px;color:#46544D;line-height:1.8;}
+  .feature .key{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13.5px;background:#F0EAD9;padding:1px 7px;border:1px solid var(--rule);white-space:nowrap;}
+
+  /* 桌宠一排 */
+  .states{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:64px;text-align:center;}
+  .states img{width:168px;height:auto;display:block;margin:0 auto;}
+  .states figcaption{margin-top:14px;font-size:14px;letter-spacing:.18em;color:var(--muted);}
+  .states figcaption b{display:block;font-size:15px;color:var(--jade);letter-spacing:.1em;margin-bottom:2px;}
+
+  /* 步骤 */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:56px;}
+  .step{border-top:2px solid var(--jade);padding-top:22px;}
+  .step .no{font-size:13px;letter-spacing:.28em;color:var(--jade-soft);margin-bottom:12px;}
+  .step h3{font-size:19px;font-weight:600;margin-bottom:8px;}
+  .step p{font-size:15px;color:#46544D;line-height:1.85;}
+  .step code{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13.5px;background:#F0EAD9;padding:1px 7px;border:1px solid var(--rule);word-break:break-all;}
+  .note{margin-top:48px;padding:26px 30px;border:1px solid var(--rule);border-left:3px solid var(--jade);background:#FDFBF5;font-size:15px;line-height:1.9;color:#3A4741;}
+  .note b{color:var(--jade);}
+
+  /* 版本记录 */
+  .release{display:grid;grid-template-columns:170px 130px 1fr;gap:28px;padding:24px 0;border-top:1px solid var(--rule);align-items:baseline;}
+  .release .ver{font-size:20px;font-weight:600;color:var(--jade);}
+  .release .date{font-size:14px;color:var(--muted);letter-spacing:.06em;}
+  .release p{font-size:15px;color:#46544D;line-height:1.85;}
+
+  /* 获取 */
+  .get{display:grid;grid-template-columns:1fr auto;gap:56px;align-items:center;}
+  .get h2{margin-bottom:16px;}
+  .get p{font-size:16px;color:#3A4741;line-height:1.9;max-width:560px;}
+  .get .btn{padding:18px 52px;font-size:17px;}
+
+  footer{border-top:1px solid var(--rule);padding:34px 0 44px;}
+  .foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:13.5px;color:var(--muted);letter-spacing:.05em;}
+
+  /* ---------- 手机 ---------- */
+  @media (max-width:760px){
+    .wrap{padding:0 22px;}
+    .topbar nav{display:none;}
+    .hero{grid-template-columns:1fr;gap:44px;padding:56px 0 60px;}
+    h1{font-size:42px;}
+    .lede{font-size:16.5px;}
+    .hero-figure{order:-1;}
+    .hero-figure img{width:min(250px,72vw);}
+    .hero-meta{gap:28px;flex-wrap:wrap;}
+    section{padding:56px 0;}
+    .sec-head{flex-wrap:wrap;margin-bottom:38px;}
+    .sec-sub{margin-left:0;text-align:left;width:100%;}
+    h2{font-size:27px;}
+    .features{grid-template-columns:1fr;}
+    .states{gap:16px;margin-top:48px;}
+    .states img{width:100%;max-width:110px;}
+    .steps{grid-template-columns:1fr;gap:36px;}
+    .release{grid-template-columns:1fr;gap:4px;}
+    .get{grid-template-columns:1fr;gap:34px;}
+    .get .btn{width:100%;text-align:center;}
+    .cta-row .btn{width:100%;text-align:center;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap topbar">
+    <div class="brand">
+      <img src="assets/icon-128.png" alt="译小猫图标">
+      <span class="name">译小猫<small>MINTO</small></span>
+    </div>
+    <nav>
+      <a href="#features">功能</a>
+      <a href="#install">安装</a>
+      <a href="#versions">版本记录</a>
+      <a href="#get">获取</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 首屏 -->
+  <div class="hero">
+    <div>
+      <p class="kicker">浏览器插件 · CHROME / EDGE</p>
+      <h1 class="serif">浏览器里，<br>住着一只翻译小猫<span class="dot">。</span></h1>
+      <p class="lede">译小猫 Minto 陪你读英文、写英文、聊客户。选中就译，整页能译，输入框里打中文一键变英文；累了还能和它聊两句，天气汇率它替你查。</p>
+      <div class="cta-row">
+        <a class="btn" href="#get">私信获取</a>
+        <span class="cta-note">当前版本 v1.4.4</span>
+      </div>
+      <div class="hero-meta">
+        <div><b>中英互译</b>划词 · 整页 · 输入框</div>
+        <div><b>AI 翻译与聊天</b>豆包驱动，自备密钥</div>
+        <div><b>没填密钥也能用</b>自动走免费机翻</div>
+      </div>
+    </div>
+    <figure class="hero-figure">
+      <img src="assets/minto-idle.webp" alt="译小猫 Minto，奶油白小猫戴着红色「译」字吊坠">
+      <figcaption>MINTO · 译小猫</figcaption>
+    </figure>
+  </div>
+
+  <!-- 功能 -->
+  <section id="features">
+    <div class="sec-head">
+      <span class="sec-no serif">壹</span>
+      <h2 class="serif">它能做什么</h2>
+      <p class="sec-sub">六件事，一只猫全包</p>
+    </div>
+    <div class="features">
+      <div class="feature">
+        <span class="no">01</span>
+        <div>
+          <h3>划词翻译</h3>
+          <p>选中任意英文，小 Minto 就在旁边冒出来，点一下看译文，不用切窗口、不用复制粘贴。</p>
+        </div>
+      </div>
+      <div class="feature">
+        <span class="no">02</span>
+        <div>
+          <h3>整页翻译</h3>
+          <p>一整页英文一键译完，批量请求省额度；看完点恢复，原文原样回来。</p>
+        </div>
+      </div>
+      <div class="feature">
+        <span class="no">03</span>
+        <div>
+          <h3>输入框中英互译</h3>
+          <p>在输入框打中文，按 <span class="key">Cmd / Ctrl + Enter</span> 直接变成地道英文，语气可选日常、商务、销售跟进。</p>
+        </div>
+      </div>
+      <div class="feature">
+        <span class="no">04</span>
+        <div>
+          <h3>和 Minto 聊天</h3>
+          <p>客户消息看不懂，丢给它帮你拆意思、想回复；英文回复自动附中文说明，心里有底。</p>
+        </div>
+      </div>
+      <div class="feature">
+        <span class="no">05</span>
+        <div>
+          <h3>天气汇率联网查</h3>
+          <p>问它今天多少度、美元兑人民币多少，它查到实时数据再回答，查不到就明说，不编。</p>
+        </div>
+      </div>
+      <div class="feature">
+        <span class="no">06</span>
+        <div>
+          <h3>桌宠陪伴</h3>
+          <p>待机、招手、开心、睡觉，动作可切换；可拖动、双击隐藏，脑袋还会跟着光标转。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="states">
+      <figure>
+        <img src="assets/minto-wave.webp" alt="Minto 招手">
+        <figcaption><b>招手</b>打个招呼</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/minto-working.webp" alt="Minto 抱着电脑工作">
+        <figcaption><b>工作中</b>翻译时抱电脑</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/minto-happy.webp" alt="Minto 开心">
+        <figcaption><b>开心</b>译完庆祝一下</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 安装 -->
+  <section id="install">
+    <div class="sec-head">
+      <span class="sec-no serif">贰</span>
+      <h2 class="serif">安装，三步</h2>
+      <p class="sec-sub">Mac / Windows 均可 · 约两分钟</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <p class="no">STEP 1</p>
+        <h3>解压安装包</h3>
+        <p>拿到安装包后解压，得到插件文件夹。文件夹别删，浏览器要一直读它。</p>
+      </div>
+      <div class="step">
+        <p class="no">STEP 2</p>
+        <h3>打开扩展页</h3>
+        <p>地址栏输入 <code>chrome://extensions</code>，Edge 输入 <code>edge://extensions</code>，打开右上角「开发者模式」。</p>
+      </div>
+      <div class="step">
+        <p class="no">STEP 3</p>
+        <h3>加载文件夹</h3>
+        <p>点「加载已解压的扩展程序」，选刚解压的文件夹。刷新网页，右下角小猫就出现了。</p>
+      </div>
+    </div>
+    <div class="note">
+      <b>关于豆包密钥：</b>AI 翻译和聊天走豆包（火山方舟），用你自己的密钥，申请约十分钟，获取时附完整图文说明。密钥只存在你自己的浏览器里。没填密钥也能用，自动走免费机翻；填了之后译文更地道，聊天也一起通。
+    </div>
+  </section>
+
+  <!-- 版本记录 -->
+  <section id="versions">
+    <div class="sec-head">
+      <span class="sec-no serif">叁</span>
+      <h2 class="serif">版本记录</h2>
+      <p class="sec-sub">持续迭代中</p>
+    </div>
+    <div class="release">
+      <span class="ver serif">v1.4.4</span>
+      <span class="date">2026 年 12 月</span>
+      <p>AI 翻译统一走豆包，一把密钥聊天翻译都通；苹果毛玻璃界面，悬浮面板与设置中心材质统一；隐藏小图标可拖动记住位置；整页翻译批量请求省额度；没填密钥或豆包失败自动落免费机翻并标明模式。</p>
+    </div>
+  </section>
+
+  <!-- 获取 -->
+  <section id="get">
+    <div class="get">
+      <div>
+        <h2 class="serif">想带它回家？</h2>
+        <p>译小猫目前通过私信发放。私信我「译小猫」，我把安装包和豆包密钥申请说明一起发你，装不上我陪你装。</p>
+      </div>
+      <a class="btn" href="#get">私信获取</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>译小猫 MINTO · AI 翻译桌宠</span>
+    <span>当前版本 v1.4.4 · Chrome / Edge</span>
+  </div>
+</footer>
+
+</body>
+</html>
