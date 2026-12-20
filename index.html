@@ -92,6 +92,18 @@
   .note{margin-top:48px;padding:26px 30px;border:1px solid var(--rule);border-left:3px solid var(--jade);background:#FDFBF5;font-size:15px;line-height:1.9;color:#3A4741;}
   .note b{color:var(--jade);}
 
+
+  /* 价格 */
+  .plans{display:grid;grid-template-columns:1fr 1fr;gap:56px;}
+  .plan{border-top:2px solid var(--rule);padding-top:26px;}
+  .plan.pro{border-top-color:var(--jade);}
+  .plan .tag{font-size:13px;letter-spacing:.28em;color:var(--jade-soft);margin-bottom:12px;}
+  .plan .price{font-size:40px;font-weight:600;color:var(--jade);line-height:1.2;}
+  .plan .price small{font-size:15px;font-weight:400;color:var(--muted);letter-spacing:.06em;}
+  .plan ul{list-style:none;margin-top:22px;}
+  .plan li{font-size:15px;color:#46544D;line-height:1.9;padding:9px 0;border-top:1px solid var(--rule);}
+  .plan li::before{content:"— ";color:var(--jade-soft);}
+
   /* 版本记录 */
   .release{display:grid;grid-template-columns:170px 130px 1fr;gap:28px;padding:24px 0;border-top:1px solid var(--rule);align-items:baseline;}
   .release .ver{font-size:20px;font-weight:600;color:var(--jade);}
@@ -125,6 +137,7 @@
     .states{gap:16px;margin-top:48px;}
     .states img{width:100%;max-width:110px;}
     .steps{grid-template-columns:1fr;gap:36px;}
+    .plans{grid-template-columns:1fr;gap:40px;}
     .release{grid-template-columns:1fr;gap:4px;}
     .get{grid-template-columns:1fr;gap:34px;}
     .get .btn{width:100%;text-align:center;}
@@ -159,7 +172,7 @@
       <p class="lede">译小猫 Minto 陪你读英文、写英文、聊客户。选中就译，整页能译，输入框里打中文一键变英文；累了还能和它聊两句，天气汇率它替你查。</p>
       <div class="cta-row">
         <a class="btn" href="#get">私信获取</a>
-        <span class="cta-note">当前版本 v1.4.4</span>
+        <span class="cta-note">当前版本 v1.5.0</span>
       </div>
       <div class="hero-meta">
         <div><b>中英互译</b>划词 · 整页 · 输入框</div>
@@ -270,12 +283,51 @@
     </div>
   </section>
 
+
+  <!-- 价格 -->
+  <section id="pricing">
+    <div class="sec-head">
+      <span class="sec-no serif">叁</span>
+      <h2 class="serif">价格</h2>
+      <p class="sec-sub">免费版先用，顺手了再升级</p>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <p class="tag">免费版</p>
+        <p class="price serif">¥0</p>
+        <ul>
+          <li>划词翻译，选中就出译文</li>
+          <li>输入框中英互译，Cmd/Ctrl+Enter 发送</li>
+          <li>基础小猫，陪你在浏览器里待着</li>
+        </ul>
+      </div>
+      <div class="plan pro">
+        <p class="tag">付费版</p>
+        <p class="price serif">¥19.9 <small>/ 年</small></p>
+        <ul>
+          <li>豆包 AI 翻译，译文更地道，可选语气</li>
+          <li>和 Minto 聊天，问天气、汇率、怎么回消息</li>
+          <li>整页翻译，一键中英对照</li>
+          <li>全部动作：开心、打招呼、睡觉</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note">
+      <b>说清一件事：</b>付费版的 AI 翻译和聊天走豆包（火山方舟），密钥需要你自己申请填写，申请约十分钟，私信获取时附完整图文说明。19.9 元是插件一年的使用费，不含豆包模型费用；密钥只存在你自己的浏览器里。激活码绑定你的电脑，换电脑免费重签一次。
+    </div>
+  </section>
+
   <!-- 版本记录 -->
   <section id="versions">
     <div class="sec-head">
-      <span class="sec-no serif">叁</span>
+      <span class="sec-no serif">肆</span>
       <h2 class="serif">版本记录</h2>
       <p class="sec-sub">持续迭代中</p>
+    </div>
+    <div class="release">
+      <span class="ver serif">v1.5.0</span>
+      <span class="date">2026 年 12 月</span>
+      <p>激活码上线：免费版保留划词机翻、输入翻译、基础小猫；付费版 19.9 元/年解锁豆包 AI 翻译、Minto 聊天、整页翻译和全部动作。离线验签，激活码绑定设备。</p>
     </div>
     <div class="release">
       <span class="ver serif">v1.4.4</span>
@@ -289,7 +341,7 @@
     <div class="get">
       <div>
         <h2 class="serif">想带它回家？</h2>
-        <p>译小猫目前通过私信发放。私信我「译小猫」，我把安装包和豆包密钥申请说明一起发你，装不上我陪你装。</p>
+        <p>译小猫目前通过私信发放。私信我「译小猫」，我把免费版安装包和豆包密钥申请说明一起发你，装不上我陪你装。想升级付费版，私信里把设备码发我，19.9 元/年，激活码马上发你。</p>
       </div>
       <a class="btn" href="#get">私信获取</a>
     </div>
@@ -300,7 +352,7 @@
 <footer>
   <div class="wrap foot">
     <span>译小猫 MINTO · AI 翻译桌宠</span>
-    <span>当前版本 v1.4.4 · Chrome / Edge</span>
+    <span>当前版本 v1.5.0 · Chrome / Edge</span>
   </div>
 </footer>
 
